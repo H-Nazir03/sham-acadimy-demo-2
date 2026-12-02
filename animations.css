@@ -1,0 +1,30 @@
+/* ==========================================================================
+   animations.css — حركات CSS (تعمل حتى بدون GSAP) واحترام تقليل الحركة
+   ========================================================================== */
+
+/* ظهور تدريجي عند التمرير: يُفعَّل من animations.js فقط عند توفر IntersectionObserver */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.js-reveal [data-reveal].in { opacity: 1; transform: none; }
+
+/* بطاقات التصفية عند غياب GSAP */
+@keyframes tile-pop {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.tile.pop { animation: tile-pop 0.45s both cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* تقليل الحركة: لا انتقالات ولا حركات تلقائية */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .js-reveal [data-reveal] { opacity: 1; transform: none; }
+}

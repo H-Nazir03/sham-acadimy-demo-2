@@ -1,0 +1,89 @@
+/* ==========================================================================
+   responsive.css — إعادة ترتيب حسب مساحة الشاشة (وليس مجرد تصغير)
+   ========================================================================== */
+
+@media (min-width: 1600px) {
+  .wrap { width: min(1320px, 100% - 2 * var(--gutter)); }
+  .wrap--wide { width: min(1520px, 100% - 2 * var(--gutter)); }
+}
+
+@media (max-width: 1199.98px) {
+  .nav-main ul { gap: 14px; }
+  .nav-main a { font-size: 0.92rem; }
+  .paid-grid { grid-template-columns: minmax(200px, 0.7fr) 2fr; }
+  .mosaic { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 991.98px) {
+  :root { --header-h: 68px; }
+  .nav-main { display: none; }
+  .burger { display: block; }
+
+  .hero { min-height: auto; padding-block: calc(var(--header-h) + 36px) 72px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+  .hero-visual { width: min(78%, 340px); justify-self: start; margin-inline-start: 24px; }
+  /* الصورة الصغيرة تبرز نحو الداخل (جهة الفراغ) كي لا تخرج من حافة الشاشة */
+  .hero-inset { inset-inline-start: auto; inset-inline-end: -12%; }
+  .logo-slot--hero { width: 72px; height: 72px; }
+
+  .about-body { columns: 1; }
+  .about-photo { max-width: 420px; margin-inline: 0; aspect-ratio: 4 / 4.2; }
+
+  .paid-grid { grid-template-columns: 1fr; gap: 28px; }
+  .paid-head { position: static; }
+
+  .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 168px; }
+
+  .strips { flex-direction: column; height: auto; }
+  .strip { flex: none; height: 230px; }
+  .strip:hover, .strip:focus, .strip:focus-within { flex: none; }
+  .strip .btn { opacity: 1; transform: none; }
+
+  .jobs-panel { grid-template-columns: 1fr; }
+  .jobs-photo { min-height: 260px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .ach-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 767.98px) {
+  .choose { grid-template-columns: 1fr; }
+  .choose-card { min-height: 320px; }
+  .free-head { align-items: flex-start; }
+}
+
+@media (max-width: 575.98px) {
+  body { font-size: 1rem; }
+  .brand-tag { display: none; }
+  .brand-name { font-size: 1.3rem; }
+  .logo-slot { width: 38px; height: 38px; }
+  .lang-btn { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+
+  .hero-visual { width: min(80%, 300px); margin-inline-start: 20px; }
+  .hero-inset { bottom: -9%; }
+  .star { width: 60px; height: 60px; top: -26px; inset-inline-end: -22px; }
+  .hero-cta .btn { flex: 1 1 100%; }
+
+  .idx-link { grid-template-columns: auto 1fr auto; gap: 0.9rem; }
+  .idx-thumb { width: 60px; height: 60px; }
+  .idx-link:hover .idx-thumb, .idx-link:focus-visible .idx-thumb { width: 60px; }
+  .idx-go span { display: none; }
+  .idx-link.is-pending .idx-go span { display: inline; font-size: 0.78rem; }
+  a.idx-link:hover, a.idx-link:focus-visible { padding-inline: 10px; }
+
+  .mosaic { grid-auto-rows: 150px; gap: 8px; }
+  .tile--lg { grid-column: span 2; grid-row: span 2; }
+  .tile-name { font-size: 1.1rem; }
+  .tile-text { padding: 12px; }
+  .tile-go { opacity: 1; transform: none; }
+
+  .social { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .social-name { font-size: 0.9rem; }
+  .contact-actions .btn { justify-content: flex-start; }
+  .site-footer { padding-block: 56px 24px; }
+}
+
+/* أجهزة اللمس: أظهر دائماً ما يظهر عند التمرير بالفأرة */
+@media (hover: none) {
+  .tile-go { opacity: 1; transform: none; }
+  .strip .btn { opacity: 1; transform: none; }
+}
