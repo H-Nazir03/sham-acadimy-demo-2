@@ -1,0 +1,8 @@
+/* Additional motion layer — respects reduced-motion preferences. */
+.hero-copy>*{animation:copyRise .8s both;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.hero-copy>*:nth-child(2){animation-delay:.12s}.hero-copy>*:nth-child(3){animation-delay:.22s}.hero-copy>*:nth-child(4){animation-delay:.32s}.hero-copy>*:nth-child(5){animation-delay:.42s}
+.btn--gold{position:relative;overflow:hidden}.btn--gold:before{content:"";position:absolute;top:-70%;left:-55%;width:35%;height:240%;background:rgba(255,255,255,.24);transform:rotate(25deg);transition:left .6s}.btn--gold:hover:before{left:130%}
+.choose-card:after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.3);border-radius:18px;pointer-events:none;opacity:0;transform:scale(.97);transition:.35s}.choose-card:hover:after{opacity:1;transform:scale(1)}
+.social-ico{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.social-link:hover .social-ico{transform:rotate(-10deg) scale(1.1)}
+@keyframes copyRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.hero-copy>*{animation:none}.btn--gold:before{display:none}}
